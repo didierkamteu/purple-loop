@@ -1,7 +1,7 @@
 title: PowerShell Encoded Command
 id: 593740e2-6d2c-4f81-9b16-4328823126e0
 status: experimental
-description: Detects encoded PowerShell commands with -encodedcommand, -e, -ec, -en, or -enc prefixes.
+description: Detects encoded PowerShell commands with all -EncodedCommand prefixes (-e, -ec, -en, -enc, -enco, -encod, -encodi, -encodin, -encodedc, -encodedco, -encodedcom, -encodedcomm, -encodedcomma, -encodedcomman, -encodedcommand) and slash variants.
 logsource:
   category: process_creation
   product: windows
@@ -11,22 +11,41 @@ detection:
       - '\powershell.exe'
       - '\pwsh.exe'
     CommandLine|contains:
+      # -EncodedCommand full and all prefixes
       - '-encodedcommand'
-      - '-encodedCmd'
+      - '-encodedcomman'
+      - '-encodedcomma'
+      - '-encodedcomm'
+      - '-encodedcom'
+      - '-encodedco'
+      - '-encodedc'
+      - '-encodin'
+      - '-encodi'
+      - '-encod'
+      - '-enco'
+      - '-enc'
+      - '-en'
+      - '-ec'
       - '-e '
-      - '-ec '
-      - '-en '
-      - '-enc '
+      # Slash variants
       - '/encodedcommand'
+      - '/encodedcomman'
+      - '/encodedcomma'
+      - '/encodedcomm'
+      - '/encodedcom'
+      - '/encodedco'
+      - '/encodedc'
+      - '/encodin'
+      - '/encodi'
+      - '/encod'
+      - '/enco'
+      - '/enc'
+      - '/en'
+      - '/ec'
       - '/e '
-      - '/ec '
-      - '/en '
-      - '/enc '
-  filter_execpolicy:
-    CommandLine|contains: '-ExecutionPolicy'
-  condition: all of selection* and not filter_execpolicy
+  condition: selection
 falsepositives:
-  - Legitimate administrative scripts
+  - Legitimate administrative scripts using encoded commands
 level: medium
 tags:
   - attack.t1059.001
