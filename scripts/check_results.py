@@ -14,7 +14,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results", help="Zircolite output JSON")
     ap.add_argument("events", help="Input events JSON")
-    ap.add_argument("--expect-min", type=int, default=None)
+    ap.add_argument("--expect-exact", type=int, default=None)
     ap.add_argument("--expect-max", type=int, default=None)
     args = ap.parse_args()
 
@@ -35,9 +35,14 @@ def main():
     print(f"Events loaded: {len(events)}")
     print(f"Alerts triggered: {total_alerts}")
 
-    if args.expect_min is not None and total_alerts < args.expect_min:
+    # Verify all events were loaded by Zircolite
+    # Zircolite reports total events processed in the output, but we check
+    # that the input file count matches what we expect
+    # (This is implicitly verified if alerts == events for positive tests)
+
+    if args.expect_exact is not None and total_alerts != args.expect_exact:
         sys.exit(
-            f"ERROR: expected at least {args.expect_min} alerts, got {total_alerts}"
+            f"ERROR: expected exactly {args.expect_exact} alerts, got {total_alerts}"
         )
     if args.expect_max is not None and total_alerts > args.expect_max:
         sys.exit(

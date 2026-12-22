@@ -26,21 +26,21 @@ jobs:
 
       - name: Download Zircolite
         run: |
-          curl -L "https://github.com/wagga40/Zircolite/releases/download/v${{ env.ZIRCOLITE_VERSION }}/Zircolite-${{ env.ZIRCOLITE_VERSION }}-linux-x64.zip" -o zircolite.zip
-          mkdir -p "$HOME/.local/bin"
-          unzip -o zircolite.zip -d $HOME/.local/bin
-          chmod +x $HOME/.local/bin/Zircolite
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
+          curl -fsSL "https://github.com/wagga40/Zircolite/releases/download/v${{ env.ZIRCOLITE_VERSION }}/Zircolite-${{ env.ZIRCOLITE_VERSION }}-linux-x64.zip" -o zircolite.zip
+          unzip -q zircolite.zip -d "$HOME/zircolite"
+          DIR="$HOME/zircolite/Zircolite-${{ env.ZIRCOLITE_VERSION }}-linux-x64"
+          chmod +x "$DIR/Zircolite"
+          echo "$DIR" >> "$GITHUB_PATH"
 
       - name: Validate Sigma rules
         run: |
           sigma check rules/sigma/*.yml
 
-      - name: Evaluate positive tests (must trigger)
+      - name: Evaluate positive tests (must trigger all)
         run: |
           cd tests/powershell_encoded/positive
           Zircolite --ruleset ../../../rules/sigma/powershell_encoded.yml --events events.json
-          python ../../../scripts/check_results.py detected_events.json events.json --expect-min 2
+          python ../../../scripts/check_results.py detected_events.json events.json --expect-exact 17
 
       - name: Evaluate negative tests (must not trigger)
         run: |
