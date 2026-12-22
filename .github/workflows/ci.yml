@@ -27,6 +27,7 @@ jobs:
       - name: Download Zircolite
         run: |
           curl -L "https://github.com/wagga40/Zircolite/releases/download/v${{ env.ZIRCOLITE_VERSION }}/Zircolite-${{ env.ZIRCOLITE_VERSION }}-linux-x64.zip" -o zircolite.zip
+          mkdir -p "$HOME/.local/bin"
           unzip -o zircolite.zip -d $HOME/.local/bin
           chmod +x $HOME/.local/bin/Zircolite
           echo "$HOME/.local/bin" >> $GITHUB_PATH
