@@ -1,0 +1,22 @@
+# Zircolite generated files
+detected_events.json
+zircolite.log
+tests/**/detected_events.json
+tests/**/zircolite.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/

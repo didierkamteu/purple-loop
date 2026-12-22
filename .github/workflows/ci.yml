@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  SIGMA_CLI_VERSION: "4.2.0"
+  ZIRCOLITE_VERSION: "4.11.0"
+
+jobs:
+  validate-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install sigma-cli
+        run: |
+          python -m pip install "sigma-cli==${{ env.SIGMA_CLI_VERSION }}" pySigma
+
+      - name: Download Zircolite
+        run: |
+          curl -L "https://github.com/wagga40/Zircolite/releases/download/v${{ env.ZIRCOLITE_VERSION }}/Zircolite-${{ env.ZIRCOLITE_VERSION }}-linux-x64.zip" -o zircolite.zip
+          unzip -o zircolite.zip -d $HOME/.local/bin
+          chmod +x $HOME/.local/bin/Zircolite
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: Validate Sigma rules
+        run: |
+          sigma check rules/sigma/*.yml
+
+      - name: Evaluate positive tests (must trigger)
+        run: |
+          cd tests/powershell_encoded/positive
+          Zircolite --ruleset ../../../rules/sigma/powershell_encoded.yml --events events.json
+          python ../../../scripts/check_results.py detected_events.json events.json --expect-min 2
+
+      - name: Evaluate negative tests (must not trigger)
+        run: |
+          cd tests/powershell_encoded/negative
+          Zircolite --ruleset ../../../rules/sigma/powershell_encoded.yml --events events.json
+          python ../../../scripts/check_results.py detected_events.json events.json --expect-max 0
+
+      - name: Upload Zircolite results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zircolite-results
+          path: tests/**/detected_events.json
