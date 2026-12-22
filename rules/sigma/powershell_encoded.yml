@@ -1,7 +1,7 @@
 title: PowerShell Encoded Command
 id: 593740e2-6d2c-4f81-9b16-4328823126e0
 status: experimental
-description: Detects encoded PowerShell commands with all -EncodedCommand prefixes (-e, -ec, -en, -enc, -enco, -encod, -encodi, -encodin, -encodedc, -encodedco, -encodedcom, -encodedcomm, -encodedcomma, -encodedcomman, -encodedcommand) and slash variants.
+description: Detects encoded PowerShell commands using -EncodedCommand and all its prefixes (-e, -ec, -en, -enc, -enco, -encod, -encodi, -encodin, -encodedc, -encodedco, -encodedcom, -encodedcomm, -encodedcomma, -encodedcomman, -encodedcommand), slash variants, with word-boundary matching.
 logsource:
   category: process_creation
   product: windows
@@ -10,39 +10,7 @@ detection:
     Image|endswith:
       - '\powershell.exe'
       - '\pwsh.exe'
-    CommandLine|contains:
-      # -EncodedCommand full and all prefixes
-      - '-encodedcommand'
-      - '-encodedcomman'
-      - '-encodedcomma'
-      - '-encodedcomm'
-      - '-encodedcom'
-      - '-encodedco'
-      - '-encodedc'
-      - '-encodin'
-      - '-encodi'
-      - '-encod'
-      - '-enco'
-      - '-enc'
-      - '-en'
-      - '-ec'
-      - '-e '
-      # Slash variants
-      - '/encodedcommand'
-      - '/encodedcomman'
-      - '/encodedcomma'
-      - '/encodedcomm'
-      - '/encodedcom'
-      - '/encodedco'
-      - '/encodedc'
-      - '/encodin'
-      - '/encodi'
-      - '/encod'
-      - '/enco'
-      - '/enc'
-      - '/en'
-      - '/ec'
-      - '/e '
+    CommandLine|re|i: '(^|\s)(?:-|/)(?:encodedcommand|encodedcomman|encodedcomma|encodedcomm|encodedcom|encodedco|encodedc|encodin|encodi|encod|enco|enc|en|ec|e)\s'
   condition: selection
 falsepositives:
   - Legitimate administrative scripts using encoded commands

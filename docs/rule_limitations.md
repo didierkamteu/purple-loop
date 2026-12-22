@@ -32,6 +32,16 @@
 7. **PowerShell Core (pwsh) sur Linux/macOS**
    - Règle limitée à `product: windows` — ne s'appliquera pas aux logs Linux
 
+8. **Exécutable PowerShell renommé**
+   - Si `powershell.exe` est copié/renommé (ex: `C:\Tools\myscript.exe`), la règle ne déclenche pas car elle filtre sur `Image|endswith: \powershell.exe` ou `\pwsh.exe`
+   - Un attaquant peut renommer le binaire pour évader cette détection
+   - Mitigation : surveiller aussi `OriginalFileName` via Sysmon Event ID 1
+
+9. **Paramètre `-e` suivi d'un mot de ≥8 caractères (faux positif script)**
+   - L'utilisation légitime `powershell.exe -e somelongword` (où `-e` = `-ExecutionPolicy` manquant mais argument valide) déclenche la règle
+   - La règle ne distingue pas `-EncodedCommand` de `-ExecutionPolicy` quand seul `-e` est présent sans valeur base64 reconnaissable
+   - Mitigation : validation base64 impossible en regex pure ; corrélation avec longueur/entropie de l'argument nécessaire
+
 ### Couverture des préfixes testée
 
 | Préfixe | Testé | Détecté |
@@ -58,8 +68,14 @@
 ### Cas combinés testés
 - `-ExecutionPolicy Bypass -enc ...` → ✅ Détecté (filtre retiré, préfixes spécifiques suffisent)
 - `-enc` avec payload bénin `Write-Output test` → ✅
+- Casse mixte (`-ENC`, `-Enc`, `-EncodedCommand`) → ✅ Détecté (regex `|i`)
+
+### Faux positifs connus (documentés, tests présents)
+- `powershell.exe -e somelongword` → ⚠️ Détecté (limite #9, pas de validation base64)
+- `powershell.exe -enc notbase64` → ⚠️ Détecté (limite #3)
 
 ### À valider dans le lab réel
 - Comportement avec arguments entre guillemets : `-enc "base64"`
 - Chemins d'image non standards
 - Événements Sysmon réels (vs JSON synthétique)
+- Exécutable renommé (`OriginalFileName` vs `Image`)
