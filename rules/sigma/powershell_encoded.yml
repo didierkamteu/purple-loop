@@ -1,7 +1,7 @@
 title: PowerShell Encoded Command
 id: 593740e2-6d2c-4f81-9b16-4328823126e0
 status: experimental
-description: Detects encoded PowerShell commands using -EncodedCommand and all its prefixes (-e, -ec, -en, -enc, -enco, -encod, -encodi, -encodin, -encodedc, -encodedco, -encodedcom, -encodedcomm, -encodedcomma, -encodedcomman, -encodedcommand), slash variants, with word-boundary matching.
+description: Detects powershell.exe or pwsh.exe started with -EncodedCommand, any of its prefixes or the -ec alias, followed by a Base64-like argument.
 logsource:
   category: process_creation
   product: windows
@@ -10,10 +10,11 @@ detection:
     Image|endswith:
       - '\powershell.exe'
       - '\pwsh.exe'
-    CommandLine|re|i: '(^|\s)(?:-|/)(?:encodedcommand|encodedcomman|encodedcomma|encodedcomm|encodedcom|encodedco|encodedc|encodin|encodi|encod|enco|enc|en|ec|e)\s'
+    CommandLine|re|i: '\s[-/–—―](ec|e(n(c(o(d(e(d(c(o(m(m(a(n(d)?)?)?)?)?)?)?)?)?)?)?)?)?)\s+["'']?[A-Za-z0-9+/=]{8,}'
   condition: selection
 falsepositives:
   - Legitimate administrative scripts using encoded commands
+  - A script parameter named -e followed by a word of 8 characters or more
 level: medium
 tags:
   - attack.t1059.001

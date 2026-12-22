@@ -2,71 +2,120 @@
   {
     "EventID": 1,
     "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "CommandLine": "powershell.exe -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "CommandLine": "powershell.exe -e VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
     "UtcTime": "2026-12-22T10:00:00.000Z",
-    "Computer": "SYNTHETIC-LAB"
-  },
-  {
-    "EventID": 1,
-    "Image": "C:\\Windows\\System32\\pwsh.exe",
-    "CommandLine": "pwsh.exe -e VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
-    "UtcTime": "2026-12-22T10:00:01.000Z",
-    "Computer": "SYNTHETIC-LAB"
-  },
-  {
-    "EventID": 1,
-    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "CommandLine": "powershell.exe -ExecutionPolicy Bypass -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
-    "UtcTime": "2026-12-22T10:00:02.000Z",
-    "Computer": "SYNTHETIC-LAB"
-  },
-  {
-    "EventID": 1,
-    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "CommandLine": "powershell.exe -enco VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
-    "UtcTime": "2026-12-22T10:00:03.000Z",
-    "Computer": "SYNTHETIC-LAB"
-  },
-  {
-    "EventID": 1,
-    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "CommandLine": "powershell.exe -encod VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
-    "UtcTime": "2026-12-22T10:00:04.000Z",
-    "Computer": "SYNTHETIC-LAB"
-  },
-  {
-    "EventID": 1,
-    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "CommandLine": "powershell.exe -encodedcomman VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
-    "UtcTime": "2026-12-22T10:00:05.000Z",
     "Computer": "SYNTHETIC-LAB"
   },
   {
     "EventID": 1,
     "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
     "CommandLine": "powershell.exe -ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:01.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -en VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:02.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:03.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -enco VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:04.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -encod VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:05.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -encode VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
     "UtcTime": "2026-12-22T10:00:06.000Z",
     "Computer": "SYNTHETIC-LAB"
   },
   {
     "EventID": 1,
     "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "CommandLine": "powershell.exe -ENC VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "CommandLine": "powershell.exe -encoded VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
     "UtcTime": "2026-12-22T10:00:07.000Z",
     "Computer": "SYNTHETIC-LAB"
   },
   {
     "EventID": 1,
     "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "CommandLine": "powershell.exe -Enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "CommandLine": "powershell.exe -encodedc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
     "UtcTime": "2026-12-22T10:00:08.000Z",
     "Computer": "SYNTHETIC-LAB"
   },
   {
     "EventID": 1,
     "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "CommandLine": "powershell.exe -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "CommandLine": "powershell.exe -encodedco VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
     "UtcTime": "2026-12-22T10:00:09.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -encodedcom VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:10.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -encodedcomm VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:11.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -encodedcomma VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:12.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -encodedcomman VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:13.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -encodedcommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:14.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\pwsh.exe",
+    "CommandLine": "pwsh.exe -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:15.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe /enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==",
+    "UtcTime": "2026-12-22T10:00:16.000Z",
     "Computer": "SYNTHETIC-LAB"
   }
 ]
