@@ -1,0 +1,7 @@
+{
+  "powershell_encoded": {
+    "rule": "rules/sigma/powershell_encoded.yml",
+    "positive_exact": 18,
+    "negative_max": 0
+  }
+}

@@ -22,7 +22,7 @@ jobs:
 
       - name: Install sigma-cli
         run: |
-          python -m pip install "sigma-cli==${{ env.SIGMA_CLI_VERSION }}" pySigma
+          python -m pip install "sigma-cli==${{ env.SIGMA_CLI_VERSION }}" "pySigma==2.5.0"
 
       - name: Download Zircolite
         run: |
@@ -36,17 +36,9 @@ jobs:
         run: |
           sigma check rules/sigma/*.yml
 
-      - name: Evaluate positive tests (must trigger all)
+      - name: Evaluate all test cases (positive must trigger, negative must not)
         run: |
-          cd tests/powershell_encoded/positive
-          Zircolite --ruleset ../../../rules/sigma/powershell_encoded.yml --events events.json
-          python ../../../scripts/check_results.py detected_events.json events.json --expect-exact 17
-
-      - name: Evaluate negative tests (must not trigger)
-        run: |
-          cd tests/powershell_encoded/negative
-          Zircolite --ruleset ../../../rules/sigma/powershell_encoded.yml --events events.json
-          python ../../../scripts/check_results.py detected_events.json events.json --expect-max 0
+          python scripts/run_tests.py
 
       - name: Upload Zircolite results
         uses: actions/upload-artifact@v4

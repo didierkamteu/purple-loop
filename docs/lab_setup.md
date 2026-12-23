@@ -42,11 +42,13 @@ Remplacer systématiquement :
 - Marquer dans la documentation : « testé dans le lab » pour ces cas
 
 ## Statut des événements
-| Cas d'usage | Synthétique | Réel (lab) | Statut |
-|-------------|-------------|------------|--------|
-| PowerShell encodé | ✅ | ⬜ | testé hors ligne |
-| Tâche planifiée | ⬜ | ⬜ | non testé |
-| Compte local | ⬜ | ⬜ | non testé |
+| Cas d'usage | Synthétique | Réel (lab) | Évaluation hors ligne (Zircolite/CI) | Testé dans le lab (Wazuh) |
+|-------------|-------------|------------|--------------------------------------|---------------------------|
+| PowerShell encodé (T1059.001) | ✅ | ✅ (1 événement, anonymisé) | ✅ testé hors ligne | ⬜ non testé |
+| Tâche planifiée (T1053.005) | ⬜ | ⬜ | ⬜ non testé | ⬜ non testé |
+| Compte local (T1136.001) | ⬜ | ⬜ | ⬜ non testé | ⬜ non testé |
+
+Note : l’événement réel PowerShell encodé a été capturé dans le lab (Sysmon Event ID 1), anonymisé (hostname/utilisateur/chemins neutralisés), puis ajouté aux tests positifs. Il est **évalué hors ligne** avec Zircolite dans la CI (et vérifié localement avec Zircolite 4.11.0 : 18/18 alertes sur le jeu positif, dont l’événement du lab ; 0/7 sur le jeu négatif). La règle Wazuh correspondante n’est **pas testée** (non écrite/vérifiée dans le lab à ce stade).
 
 ## Prochaine étape
 Après validation du lab : créer les règles Sigma pour T1053.005 et T1136.001 avec leurs tests.

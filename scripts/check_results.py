@@ -2,7 +2,8 @@
 """Check Zircolite results against expected alert counts.
 
 Fails if:
-  - an event failed to load (input count != events in file)
+  - the results file is missing or not a Zircolite JSON list
+  - the input events file is empty
   - the alert count is not the expected one.
 """
 import argparse
@@ -24,21 +25,16 @@ def main():
     with open(args.events, encoding="utf-8") as f:
         events = json.load(f)
 
+    if not isinstance(results, list):
+        sys.exit("ERROR: unexpected Zircolite output format (expected JSON list)")
+
     total_alerts = sum(len(rule.get("matches", [])) for rule in results)
 
-    if total_alerts == 0 and not isinstance(results, list):
-        sys.exit("ERROR: unexpected Zircolite output format")
-
-    if len(events) == 0:
+    if not isinstance(events, list) or len(events) == 0:
         sys.exit(f"ERROR: no events loaded from {args.events}")
 
-    print(f"Events loaded: {len(events)}")
+    print(f"Input events: {len(events)}")
     print(f"Alerts triggered: {total_alerts}")
-
-    # Verify all events were loaded by Zircolite
-    # Zircolite reports total events processed in the output, but we check
-    # that the input file count matches what we expect
-    # (This is implicitly verified if alerts == events for positive tests)
 
     if args.expect_exact is not None and total_alerts != args.expect_exact:
         sys.exit(
