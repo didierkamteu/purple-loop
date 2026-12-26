@@ -11,7 +11,7 @@
   },
   "net_user_add": {
     "rule": "rules/sigma/net_user_add.yml",
-    "positive_exact": 6,
+    "positive_exact": 7,
     "negative_max": 0
   }
 }

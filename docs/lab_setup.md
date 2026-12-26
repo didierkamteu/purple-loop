@@ -69,12 +69,12 @@ Pour chaque cas d'usage (PowerShell encodé, tâche planifiée, compte local) :
 |-------------|--------------------------|-----------------------|--------------------------------|---------------------|
 | PowerShell encodé (T1059.001) | ✅ | ✅ (1 événement, 2026-12-23) | ✅ testé hors ligne (18/18 positif, 0/7 négatif) | ✅ testé dans le lab : **règle 100100 uniquement** (2026-12-26, Wazuh 4.14.12) |
 | Tâche planifiée via `schtasks.exe` (T1053.005) | ✅ (4 positifs + 4 négatifs) | ✅ (1 événement, 2026-12-26) | ✅ testé hors ligne (5/5 positif, 0/4 négatif) | ✅ testé dans le lab : règle Wazuh `100101` uniquement (2026-12-26, Wazuh 4.14.12) |
-| Compte local via `net user` (T1136.001) | ✅ (6 positifs + 5 négatifs) | ⬜ | ✅ testé hors ligne (6/6 positif, 0/5 négatif ; `/ad` et `/active:no`, voir `docs/net_user_ad_discovery.md`) | ⬜ non testé |
+| Compte local via `net user` (T1136.001) | ✅ (6 positifs + 5 négatifs) | ✅ (1 événement, 2026-12-26, mot de passe `REDACTED`) | ✅ testé hors ligne (7/7 positif, 0/5 négatif ; `/ad` et `/active:no`, voir `docs/net_user_ad_discovery.md`) | ✅ testé dans le lab : règle Wazuh `100102` uniquement (2026-12-26, Wazuh 4.14.12) |
 
 Détails :
 - Événement réel PowerShell : capturé dans le lab (Sysmon Event ID 1), anonymisé, ajouté aux tests positifs ; évalué **hors ligne** avec Zircolite 4.11.0 (18/18 alertes sur le jeu positif dont cet événement ; 0/7 sur le jeu négatif).
 - Règle Wazuh 100100 : voir `docs/wazuh_rule_100100.md` pour la date, les versions, les commandes et les résultats confirmés dans le lab (`-enc` déclenche ; `-Encoding utf8` ne déclenche pas). Les autres variantes de préfixes et les autres règles ne sont **pas** marquées « testé dans le lab ».
-- Raccourci `/ad` de `net user` : création de compte confirmée dans le lab le 2026-12-26 ; seule la syntaxe de la commande est « testée dans le lab », pas la règle Sigma ni Wazuh. Voir `docs/net_user_ad_discovery.md`.
+- Raccourci `/ad` de `net user` et règle Wazuh `100102` : voir `docs/net_user_ad_discovery.md` et `docs/wazuh_rule_100102.md` (création par `/ad` confirmée, `/active:no` et `/delete` non détectés, événement réel `REDACTED` rejoué hors ligne : 7/7 positif, 0/5 négatif). Seule la règle Wazuh `100102` est « testée dans le lab » ; la règle Sigma reste « testé hors ligne ».
 
 ## Prochaine étape
-Vérifier dans le lab les règles Wazuh manquantes (T1053.005 `100101` déjà confirmée ; T1136.001 à écrire et à vérifier) avec des actions bénignes et leur nettoyage, puis documenter les résultats confirmés.
+Les 3 cas v1 ont leurs règles Sigma évaluées hors ligne et leurs règles Wazuh (`100100`, `100101`, `100102`) confirmées dans le lab pour les commandes documentées. Explorer les limites restantes ou préparer les étapes ultérieures (v2/v3) si souhaité.

@@ -23,9 +23,10 @@ Règle : **Local User Account Creation via net user** (`6864d70d-3e09-4a52-af7f-
 
 ## Autres limites
 
-6. **Ancrage de la regex sur `net1` en début de ligne**
-   - La regex `net1(\.exe)?"?\s+users?\s+.*\s"?[-/–—―]add?\b` attend `net1` au début de `CommandLine`, avec au plus un `.exe` et un `"` optionnels ; `add?` couvre `/add` et le raccourci `/ad` (voir `docs/net_user_ad_discovery.md`).
-   - Une invocation avec chemin complet entre guillemets (ex. `"C:\WINDOWS\System32\net1.exe" user X /add`, forme pourtant possible dans les événements Sysmon réels) **n'est pas** couverte par cette regex ; à valider/améliorer après retour du lab si un tel événement est observé.
+6. **Forme de la regex sur `net1`**
+   - La regex `net1(\.exe)?"?\s+users?\s+.*\s"?[-/–—―]add?\b` n'est **pas ancrée** au début de `CommandLine` : elle recherche le jeton `net1` (avec `.exe` et `"` optionnels) suivi de `user`/`users` ; `add?` couvre `/add` et le raccourci `/ad` (voir `docs/net_user_ad_discovery.md`).
+   - Les chemins complets (guilletés ou non) sont donc couverts : l'événement réel du lab `C:\WINDOWS\system32\net1 user pltest3 REDACTED /ad` a été détecté hors ligne par Zircolite 4.11.0 (7/7).
+   - Limite résiduelle : une invocation sans le jeton `net1` dans `CommandLine`, ou avec des caractères insérés à l'intérieur de `net1`/`user`, échappe à la regex.
 
 7. **Dépendance à la délégation `net.exe` → `net1.exe`**
    - Cibler uniquement `net1.exe` évite deux alertes pour une seule action (`net.exe` parent + `net1.exe` enfant) ; le test négatif n° 4 (`net.exe` parent avec `/add`) verrouille cette déduplication en CI.
@@ -42,6 +43,6 @@ Règle : **Local User Account Creation via net user** (`6864d70d-3e09-4a52-af7f-
 
 ## État des tests
 
-- **Testé hors ligne** (Zircolite 4.11.0, `python scripts/run_tests.py`) : `net_user_add` positif **6/6** (`positive_exact: 6`, dont `/ad`), négatif **0/5** (`negative_max: 0`, dont `/active:no`). Cas 1 (`18/18`, `0/7`) et cas 2 (`5/5`, `0/4`) non régressés.
+- **Testé hors ligne** (Zircolite 4.11.0, `python scripts/run_tests.py`) : `net_user_add` positif **7/7** (`positive_exact: 7` : 6 synthétiques dont `/ad` + 1 événement réel anonymisé du lab), négatif **0/5** (`negative_max: 0`, dont `/active:no`). Cas 1 (`18/18`, `0/7`) et cas 2 (`5/5`, `0/4`) non régressés.
 - **Vérifié dans le lab (comportement de la commande uniquement)** : `net user X <mdp> /ad` crée le compte (2026-12-26) ; aucun mot de passe n'est stocké dans le dépôt. Voir `docs/net_user_ad_discovery.md`.
-- **Testé dans le lab (Wazuh / Sigma sur collecte réelle)** : **non testé**. Aucune règle Wazuh T1136.001 n'est écrite ni vérifiée, et l'événement `/ad` des tests est synthétique ; ne pas marquer ce cas « testé dans le lab » avant confirmation d'un rejeu bénin (avec nettoyage via `net user <nom> /delete`).
+- **Testé dans le lab (Wazuh)** : **règle 100102 uniquement**, le 2026-12-26 sur Wazuh 4.14.12, pour les 3 commandes confirmées (`/ad` positif ; `/active:no` et `/delete` négatifs). Voir `docs/wazuh_rule_100102.md`. La règle Sigma `net_user_add.yml` reste « testé hors ligne » (l'événement réel est rejoué depuis un fichier JSON) ; les limites ci-dessus ne sont **pas** testées dans le lab.

@@ -40,5 +40,32 @@
     "CommandLine": "net1  user LabShort * /ad",
     "UtcTime": "2026-12-26T10:00:09.000Z",
     "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "RuleName": "-",
+    "UtcTime": "2026-12-26 18:52:48.741",
+    "ProcessGuid": "{3feb3695-0d00-6b30-b303-000000000a00}",
+    "ProcessId": "5616",
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "FileVersion": "10.0.26100.7019 (WinBuild.160101.0800)",
+    "Description": "Net Command",
+    "Product": "Microsoft® Windows® Operating System",
+    "Company": "Microsoft Corporation",
+    "OriginalFileName": "net1.exe",
+    "CommandLine": "C:\\WINDOWS\\system32\\net1 user pltest3 REDACTED /ad",
+    "CurrentDirectory": "C:\\WINDOWS\\system32\\",
+    "User": "WIN-LAB\\labuser",
+    "LogonGuid": "{3feb3695-e373-6b2f-0975-100000000000}",
+    "LogonId": "0x107509",
+    "TerminalSessionId": "1",
+    "IntegrityLevel": "High",
+    "Hashes": "SHA256=8489DB35375D890314EB8F7CD9E0CBD3866475F4E252865F00F649B0A02FD757",
+    "ParentProcessGuid": "{3feb3695-0d00-6b30-b203-000000000a00}",
+    "ParentProcessId": "9132",
+    "ParentImage": "C:\\Windows\\System32\\net.exe",
+    "ParentCommandLine": "\"C:\\WINDOWS\\system32\\net.exe\" user pltest3 REDACTED /ad",
+    "ParentUser": "WIN-LAB\\labuser"
   }
 ]

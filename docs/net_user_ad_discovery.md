@@ -43,10 +43,16 @@ CommandLine|re|i: 'net1(\.exe)?"?\s+users?\s+.*\s"?[-/–—―]add?\b'
 `python scripts/run_tests.py` → **All 3 case(s) passed** :
 - `powershell_encoded` : 18/18 positifs, 0/7 négatifs ;
 - `schtasks_create` : 5/5 positifs, 0/4 négatifs ;
-- `net_user_add` : **6/6 positifs** (dont `/ad`), **0/5 négatifs** (dont `/active:no`).
+- `net_user_add` : **6/6 positifs** (dont `/ad`), **0/5 négatifs** (dont `/active:no`) à ce stade.
+
+## Suite dans le lab (2026-12-26)
+
+Un événement Sysmon Event ID 1 réel correspondant à `net user X <mdp> /ad` (mot de passe `REDACTED`, `CommandLine: C:\WINDOWS\system32\net1 user pltest3 REDACTED /ad`) a été fourni et ajouté à `tests/net_user_add/positive/events.json` (6 synthétiques + 1 réel = 7, `positive_exact: 7`). La règle Sigma `net_user_add.yml` le détecte **hors ligne** : **7/7 positifs**, **0/5 négatifs**.
+
+La règle Wazuh `100102` (`rules/wazuh/purplelab_rules.xml`) a été confirmée dans le lab : elle déclenche sur `net user pltest3 <mdp> /ad` et non sur `/active:no` ni `/delete`. Voir `docs/wazuh_rule_100102.md` pour le détail et le statut strict.
 
 ## Ce qui reste non testé
 
-- La règle Sigma `net_user_add.yml` n'a **pas** été testée sur une collecte Sysmon réelle : elle est « testé hors ligne » uniquement (l'événement `/ad` ajouté aux tests est synthétique, construit à partir du comportement de commande confirmé dans le lab).
-- Aucune règle Wazuh T1136.001 n'est écrite ni vérifiée : « non testé ».
-- Les autres raccourcis possibles (`/a`, insertions de guillemets, substitutions Unicode documentées par ArgFuscator) ne sont pas couverts ni confirmés dans le lab.
+- La règle Sigma `net_user_add.yml` n'a **pas** été testée sur une collecte Sysmon réelle en direct : elle est « testé hors ligne » uniquement (l'événement réel du lab est rejoué depuis un fichier JSON).
+- Seules les 3 commandes documentées dans `docs/wazuh_rule_100102.md` sont « testé dans le lab » pour la règle Wazuh `100102`.
+- Les autres raccourcis possibles (`/a`, insertions de guillemets, substitutions Unicode documentées par ArgFuscator), `/domain` et les autres vecteurs (PowerShell, interface, API, exécutable renommé) ne sont pas couverts ni confirmés dans le lab.

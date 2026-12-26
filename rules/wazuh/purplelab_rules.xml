@@ -19,4 +19,14 @@
       <id>T1053.005</id>
     </mitre>
   </rule>
+
+  <rule id="100102" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\net1\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)net1(\.exe)?[\\"]*\s+users?\s+.*\s[\\"]*(?:-|/|–|—|―)add?\b</field>
+    <description>PurpleLoop: local account created with net user</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+  </rule>
 </group>
