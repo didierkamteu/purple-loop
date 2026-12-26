@@ -1,0 +1,21 @@
+title: Scheduled Task Creation via schtasks.exe
+id: 8ce0e18e-9742-4502-bd90-d233b1217aeb
+status: experimental
+description: Detects schtasks.exe invoked with the /create parameter (or a quoted variant) to register a scheduled task, excluding help output.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|re|i: '\s"?[-/–—―]create\b'
+  filter_help:
+    CommandLine|re|i: '\s"?[-/–—―]create"?\s+"?[-/–—―]\?"?\s*$'
+  condition: selection and not filter_help
+falsepositives:
+  - Legitimate administrative or deployment scripts creating scheduled tasks
+level: medium
+tags:
+  - attack.t1053.005
+  - attack.persistence
+  - attack.execution

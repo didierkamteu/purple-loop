@@ -1,0 +1,30 @@
+[
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /create /sc daily /tn \"LabCheck\" /tr \"C:\\Lab\\check.bat\" /st 09:00",
+    "UtcTime": "2026-12-26T10:00:00.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /CREATE /SC ONSTART /TN \"LabStartup\" /TR \"C:\\Lab\\check.bat\" /RU SYSTEM /RL HIGHEST /F",
+    "UtcTime": "2026-12-26T10:00:01.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe \"/create\" /sc once /tn \"LabQuoted\" /tr \"C:\\Lab\\check.bat\" /st 12:00",
+    "UtcTime": "2026-12-26T10:00:02.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /create /sc daily /tn \"LabUrl\" /tr \"http://LAB-WIN-01/lab/?id=1\" /st 10:00",
+    "UtcTime": "2026-12-26T10:00:03.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  }
+]

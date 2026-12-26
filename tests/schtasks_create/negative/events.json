@@ -1,0 +1,30 @@
+[
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /delete /tn \"LabCheck\" /f",
+    "UtcTime": "2026-12-26T10:00:04.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /query /tn \"LabCheck\"",
+    "UtcTime": "2026-12-26T10:00:05.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /create /?",
+    "UtcTime": "2026-12-26T10:00:06.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\otherapp.exe",
+    "CommandLine": "otherapp.exe /create /tn \"LabCheck\" /tr \"C:\\Lab\\check.bat\"",
+    "UtcTime": "2026-12-26T10:00:07.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  }
+]

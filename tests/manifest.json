@@ -3,5 +3,10 @@
     "rule": "rules/sigma/powershell_encoded.yml",
     "positive_exact": 18,
     "negative_max": 0
+  },
+  "schtasks_create": {
+    "rule": "rules/sigma/schtasks_create.yml",
+    "positive_exact": 4,
+    "negative_max": 0
   }
 }
