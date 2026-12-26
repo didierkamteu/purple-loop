@@ -9,7 +9,7 @@ Construire et évaluer des règles de détection sur 3 cas d'usage de création 
 | Cas d'usage | Tactique / Technique | Règle Sigma | Statut hors ligne (Sigma / Zircolite) | Statut lab (Wazuh) |
 |-------------|----------------------|-------------|---------------------------------------|--------------------|
 | PowerShell avec commande encodée | T1059.001 | `rules/sigma/powershell_encoded.yml` | **testé hors ligne** (17 événements synthétiques + 1 événement réel anonymisé du lab) | **testé dans le lab** : `rules/wazuh/purplelab_rules.xml` règle `100100` uniquement (2026-12-26, Wazuh 4.14.12 ; voir `docs/wazuh_rule_100100.md`) |
-| Création d'une tâche planifiée (`schtasks.exe`) | T1053.005 | `rules/sigma/schtasks_create.yml` | **testé hors ligne** (4 positifs synthétiques + 4 négatifs ; voir `docs/schtasks_limitations.md`) | non testé |
+| Création d'une tâche planifiée (`schtasks.exe`) | T1053.005 | `rules/sigma/schtasks_create.yml` | **testé hors ligne** (4 positifs synthétiques + 1 événement réel anonymisé du lab = 5/5 ; 0/4 négatif ; voir `docs/schtasks_limitations.md`) | **testé dans le lab** : `rules/wazuh/purplelab_rules.xml` règle `100101` uniquement (2026-12-26, Wazuh 4.14.12 ; voir `docs/wazuh_rule_100101.md`) |
 | Création d'un compte local | T1136.001 | à venir | non testé | non testé |
 
 **Distinction des statuts** (obligatoire dans la documentation) :

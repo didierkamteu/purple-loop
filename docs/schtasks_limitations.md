@@ -42,10 +42,10 @@ Règle : **Scheduled Task Creation via schtasks.exe** (`8ce0e18e-9742-4502-bd90-
 10. **Création distante (`/s`)**
     - L'Event ID 1 est émis sur la machine qui exécute `schtasks.exe`, pas sur la machine cible ; la corrélation avec les événements Task Scheduler de la cible est hors périmètre v1.
 
-## État des tests et événement réel attendu
+## État des tests
 
 - **Testé hors ligne** (Zircolite 4.11.0, `python scripts/run_tests.py`) :
-  - `schtasks_create` : 4 positifs synthétiques → **4/4 détections** (`positive_exact: 4`), 4 négatifs → **0/4** (`negative_max: 0`).
+  - `schtasks_create` : 4 positifs synthétiques + 1 événement réel anonymisé du lab → **5/5 détections** (`positive_exact: 5`), 4 négatifs → **0/4** (`negative_max: 0`).
   - `powershell_encoded` (cas 1) : **18/18** positifs, **0/7** négatifs — non régressé.
-- **Événement réel du lab** : **pas encore fourni**. Lorsqu'il sera ajouté à `tests/schtasks_create/positive/events.json`, la valeur `positive_exact` dans `tests/manifest.json` devra être augmentée du nombre d'événements réels ajoutés (4 → 5 pour un seul événement) et l'évaluation hors ligne relancée.
-- **Testé dans le lab (Wazuh)** : **non testé**. Aucune règle Wazuh pour T1053.005 n'est écrite ni vérifiée ; ne pas marquer ce cas « testé dans le lab » avant confirmation d'un rejeu bénin (avec nettoyage de la tâche créée, par ex. `schtasks.exe /delete /tn "<nom>" /f`).
+- **Événement réel du lab** : ajouté à `tests/schtasks_create/positive/events.json` (champs non modifiés, `UtcTime: 2026-12-26 17:48:11.717`), `positive_exact` passé de 4 à 5 dans `tests/manifest.json`.
+- **Testé dans le lab (Wazuh)** : **règle 100101 uniquement**, le 2026-12-26 sur Wazuh 4.14.12, pour les 4 commandes confirmées (`/create` positif ; `/query`, `/delete`, `/create /?` négatifs). Voir `docs/wazuh_rule_100101.md`. Les limites ci-dessus (`/change`, PowerShell, interface graphique, API, exécutable renommé, etc.) restent **non testées dans le lab**.

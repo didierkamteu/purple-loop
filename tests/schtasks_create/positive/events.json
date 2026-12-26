@@ -26,5 +26,32 @@
     "CommandLine": "schtasks.exe /create /sc daily /tn \"LabUrl\" /tr \"http://LAB-WIN-01/lab/?id=1\" /st 10:00",
     "UtcTime": "2026-12-26T10:00:03.000Z",
     "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "RuleName": "-",
+    "UtcTime": "2026-12-26 17:48:11.717",
+    "ProcessGuid": "{3feb3695-fddb-6b2f-2603-000000000a00}",
+    "ProcessId": "8332",
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "FileVersion": "10.0.26100.6725 (WinBuild.160101.0800)",
+    "Description": "Task Scheduler Configuration Tool",
+    "Product": "Microsoft® Windows® Operating System",
+    "Company": "Microsoft Corporation",
+    "OriginalFileName": "schtasks.exe",
+    "CommandLine": "\"C:\\WINDOWS\\system32\\schtasks.exe\" /create /tn PurpleLoopTest /tr \"cmd.exe /c echo http://example.test/?id=1\" /sc once /st 23:59 /f",
+    "CurrentDirectory": "C:\\WINDOWS\\system32\\",
+    "User": "WIN-LAB\\labuser",
+    "LogonGuid": "{3feb3695-e373-6b2f-0975-100000000000}",
+    "LogonId": "0x107509",
+    "TerminalSessionId": "1",
+    "IntegrityLevel": "High",
+    "Hashes": "SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D",
+    "ParentProcessGuid": "{3feb3695-ec60-6b2f-9002-000000000a00}",
+    "ParentProcessId": "8060",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ParentCommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" ",
+    "ParentUser": "WIN-LAB\\labuser"
   }
 ]

@@ -6,7 +6,7 @@
   },
   "schtasks_create": {
     "rule": "rules/sigma/schtasks_create.yml",
-    "positive_exact": 4,
+    "positive_exact": 5,
     "negative_max": 0
   }
 }

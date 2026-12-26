@@ -68,7 +68,7 @@ Pour chaque cas d'usage (PowerShell encodé, tâche planifiée, compte local) :
 | Cas d'usage | Synthétique (hors ligne) | Réel (lab, anonymisé) | Sigma / Zircolite (hors ligne) | Wazuh (dans le lab) |
 |-------------|--------------------------|-----------------------|--------------------------------|---------------------|
 | PowerShell encodé (T1059.001) | ✅ | ✅ (1 événement, 2026-12-23) | ✅ testé hors ligne (18/18 positif, 0/7 négatif) | ✅ testé dans le lab : **règle 100100 uniquement** (2026-12-26, Wazuh 4.14.12) |
-| Tâche planifiée via `schtasks.exe` (T1053.005) | ✅ (4 positifs + 4 négatifs) | ⬜ (en attente) | ✅ testé hors ligne (4/4 positif, 0/4 négatif) | ⬜ non testé |
+| Tâche planifiée via `schtasks.exe` (T1053.005) | ✅ (4 positifs + 4 négatifs) | ✅ (1 événement, 2026-12-26) | ✅ testé hors ligne (5/5 positif, 0/4 négatif) | ✅ testé dans le lab : règle Wazuh `100101` uniquement (2026-12-26, Wazuh 4.14.12) |
 | Compte local (T1136.001) | ⬜ | ⬜ | ⬜ non testé | ⬜ non testé |
 
 Détails :
@@ -76,5 +76,4 @@ Détails :
 - Règle Wazuh 100100 : voir `docs/wazuh_rule_100100.md` pour la date, les versions, les commandes et les résultats confirmés dans le lab (`-enc` déclenche ; `-Encoding utf8` ne déclenche pas). Les autres variantes de préfixes et les autres règles ne sont **pas** marquées « testé dans le lab ».
 
 ## Prochaine étape
-- Ajouter l'événement réel du lab pour `schtasks_create` quand il est fourni (et adapter `positive_exact` dans `tests/manifest.json`).
-- Créer la règle Sigma pour T1136.001 (création de compte local) avec ses tests positifs et négatifs (statut initial : « testé hors ligne » uniquement après évaluation Zircolite).
+Créer la règle Sigma pour T1136.001 (création de compte local) avec ses tests positifs et négatifs (statut initial : « testé hors ligne » uniquement après évaluation Zircolite), puis la règle Wazuh correspondante si elle est vérifiée dans le lab.

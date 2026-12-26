@@ -8,4 +8,15 @@
       <id>T1059.001</id>
     </mitre>
   </rule>
+
+  <rule id="100101" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\schtasks\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s[\\"]*(?:-|/|–|—|―)create\b</field>
+    <field name="win.eventdata.commandLine" type="pcre2" negate="yes">(?i)create[\\"]*\s+[\\"]*(?:-|/|–|—|―)\?[\\"]*\s*$</field>
+    <description>PurpleLoop: scheduled task created with schtasks</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
 </group>
