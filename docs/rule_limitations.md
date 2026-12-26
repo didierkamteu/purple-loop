@@ -1,81 +1,58 @@
-# Limites connues de la règle PowerShell Encoded Command
+# Limites connues de la règle `rules/sigma/powershell_encoded.yml`
 
-## Règle : `rules/sigma/powershell_encoded.yml`
+Règle : **PowerShell Encoded Command** (`593740e2-6d2c-4f81-9b16-4328823126e0`, T1059.001, `process_creation/windows`).
 
-### Limites actuelles
+Expression actuelle : `\s[-/–—―](ec|e(n(c(o(d(e(d(c(o(m(m(a(n(d)?)?)?)?)?)?)?)?)?)?)?)?)?)\s+["'']?[A-Za-z0-9+/=]{8,}`
 
-1. **Pas de détection des formes sans espace après le préfixe**
-   - `powershell.exe -encVwBy...` (sans espace) n'est pas détecté
-   - PowerShell accepte `-enc"base64"` ou `-enc'base64'` — non couvert
+## Limites actuelles
 
-2. **Faux positifs potentiels sur `-en` et `-ec`**
-   - `-en` pourrait matcher d'autres paramètres légitimes (rare)
-   - `-ec` est plus spécifique mais théoriquement possible dans d'autres contextes
-   - Mitigation : le test négatif `otherapp.exe -e file.txt` ne déclenche pas (image différente)
+1. **Formes sans espace après le préfixe non détectées**
+   - `powershell.exe -encVwBy...` ou `-enc"base64"` : la regex exige `\s+` après le préfixe, donc pas de détection.
+
+2. **Préfixes courts `-e`/`-ec` et argument ≥ 8 caractères de type Base64**
+   - Le filtre ne valide pas le Base64 : tout argument d'au moins 8 caractères composé de `[A-Za-z0-9+/=]` (éventuellement entre guillemets) déclenche, y compris un mot légitime après `-e`.
+   - Conséquence assumée et documentée dans `falsepositives` ; le test négatif `powershell.exe -e short` vérifie qu'un argument trop court ne déclenche pas.
 
 3. **Pas de validation du contenu Base64**
-   - La règle ne vérifie pas que l'argument après le préfixe est du Base64 valide
-   - Tout texte après `-enc ` déclenche (ex: `powershell.exe -enc not_base64`)
+   - La règle ne décode pas l'argument : `-enc notbase64` (9 caractères dans l'alphabet autorisé) déclenche.
 
-4. **Sensible à la casse des chemins d'image**
-   - Détection via `Image|endswith` : ne couvre pas les chemins non standards (ex: `C:\Tools\powershell.exe`)
-   - Dépend de la configuration Sysmon (Image vs OriginalFileName)
+4. **`Image|endswith` uniquement**
+   - Couvre tout chemin se terminant par `\powershell.exe` ou `\pwsh.exe` (y compris un chemin complet entre guillemets, présent dans les tests positifs), mais dépend de la configuration Sysmon : pas de vérification de `OriginalFileName`.
 
-5. **Ne couvre pas les appels via `.bat` / `.cmd` wrappers**
-   - Si un batch appelle `powershell.exe -enc ...`, l'image parent est `cmd.exe`
-   - Nécessiterait une règle de corrélation (ParentImage) ou une chaîne de détection distincte
+5. **Exécutable renommé**
+   - Une copie renommée de `powershell.exe` (ex. `C:\Tools\myscript.exe`) échappe à la règle. Mitigation possible : sélection complémentaire sur `OriginalFileName` (Sysmon Event ID 1).
 
-6. **Pas de détection `-EncodedCommand` sans tiret initial dans la ligne complète**
-   - Si la ligne contient `... -EncodedCommand ...` sans être au début — couvert (contains)
-   - Mais `.../EncodedCommand ...` (slash sans espace) — non couvert par `/e ` pattern
+6. **Préfixe sans séparateur initial ou précédé d'un autre texte**
+   - La regex exige un espace avant `-`/`/` puis le préfixe et un espace après : les formes avec caractères insérés dans le préfixe ou sans espace ne sont pas couvertes.
 
-7. **PowerShell Core (pwsh) sur Linux/macOS**
-   - Règle limitée à `product: windows` — ne s'appliquera pas aux logs Linux
+7. **`product: windows`**
+   - La règle ne s'applique pas aux logs Linux/macOS (PowerShell Core sur ces systèmes est hors périmètre v1).
 
-8. **Exécutable PowerShell renommé**
-   - Si `powershell.exe` est copié/renommé (ex: `C:\Tools\myscript.exe`), la règle ne déclenche pas car elle filtre sur `Image|endswith: \powershell.exe` ou `\pwsh.exe`
-   - Un attaquant peut renommer le binaire pour évader cette détection
-   - Mitigation : surveiller aussi `OriginalFileName` via Sysmon Event ID 1
+8. **Exécution via wrappers sans nouvelle création de processus PowerShell**
+   - Si un `.bat`/`.cmd` lance `powershell.exe -enc ...`, l'Event ID 1 de `powershell.exe` est émis et la règle déclenche.
+   - En revanche un code PowerShell qui décode une chaîne en mémoire (`[Convert]::FromBase64String`, `ScriptBlock`) sans créer de processus `powershell.exe` avec le commutateur n'est pas couvert.
 
-9. **Paramètre `-e` suivi d'un mot de ≥8 caractères (faux positif script)**
-   - L'utilisation légitime `powershell.exe -e somelongword` (où `-e` = `-ExecutionPolicy` manquant mais argument valide) déclenche la règle
-   - La règle ne distingue pas `-EncodedCommand` de `-ExecutionPolicy` quand seul `-e` est présent sans valeur base64 reconnaissable
-   - Mitigation : validation base64 impossible en regex pure ; corrélation avec longueur/entropie de l'argument nécessaire
+9. **Aucun taux de faux positifs ni de couverture globale annoncé**
+   - Seuls les jeux de tests hors ligne et les commandes confirmées dans le lab sont rapportés.
 
-### Couverture des préfixes testée
+## État réel des tests hors ligne (Zircolite 4.11.0)
 
-| Préfixe | Testé | Détecté |
-|---------|-------|---------|
-| `-encodedcommand` | ✅ | ✅ |
-| `-encodedcomman` | ✅ | ✅ |
-| `-encodedcomma` | ✅ | ✅ |
-| `-encodedcomm` | ✅ | ✅ |
-| `-encodedcom` | ✅ | ✅ |
-| `-encodedco` | ✅ | ✅ |
-| `-encodedc` | ✅ | ✅ |
-| `-encodin` | ✅ | ✅ |
-| `-encodi` | ✅ | ✅ |
-| `-encod` | ✅ | ✅ |
-| `-enco` | ✅ | ✅ |
-| `-enc` | ✅ | ✅ |
-| `-en` | ✅ | ✅ |
-| `-ec` | ✅ | ✅ |
-| `-e ` | ✅ | ✅ |
-| `/encodedcommand` | ✅ | ✅ |
-| ... slash variants | ✅ | ✅ |
-| `/e ` | ✅ | ✅ |
+- **18 positifs / 18 détections** (`positive_exact: 18` dans `tests/manifest.json`) :
+  - 15 préfixes avec tiret : `-e`, `-ec`, `-en`, `-enc`, `-enco`, `-encod`, `-encode`, `-encoded`, `-encodedc`, `-encodedco`, `-encodedcom`, `-encodedcomm`, `-encodedcomma`, `-encodedcomman`, `-encodedcommand` ;
+  - `pwsh.exe -enc ...` ;
+  - variante slash `/enc ...` ;
+  - chemin complet guilleté `"C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe" -enc ...` ;
+  - 1 événement Sysmon Event ID 1 réel anonymisé du lab (2026-12-23).
+- **7 négatifs / 0 alerte** (`negative_max: 0`) :
+  - `powershell.exe -ExecutionPolicy Bypass -File script.ps1` ;
+  - `otherapp.exe -e file.txt`, `cmd.exe /c echo hello` ;
+  - `powershell.exe -Command "Out-File b.txt -Encoding utf8"` (faux positif `-Encoding` éliminé) ;
+  - `powershell.exe -Command "Set-Service x -Enabled \$true"` ;
+  - `powershell.exe -File C:/dev/env/a.ps1` ;
+  - `powershell.exe -e short`.
 
-### Cas combinés testés
-- `-ExecutionPolicy Bypass -enc ...` → ✅ Détecté (filtre retiré, préfixes spécifiques suffisent)
-- `-enc` avec payload bénin `Write-Output test` → ✅
-- Casse mixte (`-ENC`, `-Enc`, `-EncodedCommand`) → ✅ Détecté (regex `|i`)
+## État dans le lab
 
-### Faux positifs connus (documentés, tests présents)
-- `powershell.exe -e somelongword` → ⚠️ Détecté (limite #9, pas de validation base64)
-- `powershell.exe -enc notbase64` → ⚠️ Détecté (limite #3)
-
-### À valider dans le lab réel
-- Comportement avec arguments entre guillemets : `-enc "base64"`
-- Chemins d'image non standards
-- Événements Sysmon réels (vs JSON synthétique)
-- Exécutable renommé (`OriginalFileName` vs `Image`)
+- **Règle Wazuh `100100`** : testée dans le lab le 2026-12-26 sur Wazuh 4.14.12 (`-enc` déclenche ; `-Encoding utf8` ne déclenche pas). Voir `docs/wazuh_rule_100100.md`.
+- **Règle Sigma** : « testé hors ligne » uniquement (l'événement réel du lab est rejoué depuis un fichier JSON).
+- **Non testés dans le lab** : exécutable renommé, arguments entre guillemets, variantes de casse et les autres limites ci-dessus.
