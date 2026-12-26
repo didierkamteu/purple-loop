@@ -1,10 +1,6 @@
 # Validation dans le lab — Règle Wazuh 100102
 
-## Portée du statut « testé dans le lab »
-
-Ce document ne couvre **que la règle Wazuh 100102** (`rules/wazuh/purplelab_rules.xml`, T1136.001). Les autres règles conservent leur statut propre : « testé hors ligne », « testé dans le lab » ou « non testé ».
-
-Les résultats ci-dessous ont été **observés dans le lab par l'utilisateur** et consignés ici ; ils n'ont pas été rejoués dans l'environnement de ce dépôt.
+Validation de la règle Wazuh `100102` (`rules/wazuh/purplelab_rules.xml`, T1136.001) sur la collecte du lab.
 
 ## Contexte et versions
 
@@ -26,7 +22,7 @@ Le mot de passe de la commande de test n'est **pas reproduit** ci-dessous ni dan
 | `net user pltest3 /active:no` | **Aucun déclenchement de la règle 100102** | ✅ testé dans le lab (négatif) |
 | `net user pltest3 /delete` | **Aucun déclenchement de la règle 100102** | ✅ testé dans le lab (négatif) ; supprime aussi le compte de test |
 
-Action de test bénigne : création, désactivation puis suppression du compte local de test `pltest3`. Aucun logiciel malveillant, aucun secret conservé.
+Le compte local de test `pltest3` est créé, désactivé puis supprimé au cours de la séquence.
 
 ## Événement réel du lab ajouté aux tests Sigma
 
@@ -55,5 +51,4 @@ La règle Sigma `rules/sigma/net_user_add.yml` reste « testé hors ligne » ; s
 ## Limites
 
 - Les limites de couverture de la règle Sigma sont détaillées dans `docs/net_user_limitations.md` et s'appliquent aussi à la règle Wazuh : `/domain` non filtré, `New-LocalUser`, interface graphique, API/SAM/WMI, exécutable renommé, dépendance à `net1.exe`, autres obfuscations.
-- Dans le lab, seules les 3 commandes ci-dessus ont été confirmées : les autres variantes de syntaxe, de guillemets, `/domain` ou de chemins ne sont **pas** marquées « testé dans le lab ».
-- Aucun taux de faux positifs ni de couverture globale n'est publié : seuls les résultats observés sont rapportés.
+- Dans le lab, seules les 3 commandes ci-dessus ont été vérifiées ; les autres variantes de syntaxe, de guillemets, `/domain` ou de chemins restent hors de cette validation.

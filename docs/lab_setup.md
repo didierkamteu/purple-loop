@@ -1,7 +1,7 @@
 # Lab Setup & Real Event Replacement
 
 ## Objectif
-Monter un lab Windows/Sysmon/Wazuh isolé, rejouer des actions de test bénignes, capturer des événements réels puis les anonymiser avant de les ajouter aux tests du dépôt.
+Monter un lab Windows/Sysmon/Wazuh isolé, rejouer des actions de test, capturer des événements réels puis les anonymiser avant de les ajouter aux tests du dépôt.
 
 ## Architecture du lab
 - **Machine Windows de test (VM)** : Sysmon installé, collecte des créations de processus (Event ID 1) et des événements complémentaires (3, 7, 8, 10, 11, 12, 13, 15, 17–20, 22–25).
@@ -11,7 +11,7 @@ Monter un lab Windows/Sysmon/Wazuh isolé, rejouer des actions de test bénignes
 
 ## Étapes de montage du lab
 
-Aucun mot de passe, aucune clé d'agent, aucune adresse IP réelle ni aucun nom personnel ne doivent apparaître dans le dépôt. Utiliser des valeurs fictives (`<MANAGER_ADDRESS>`, `10.0.0.10` à adapter localement, `LAB-WIN-01`, `labuser`).
+Les valeurs publiées sont fictives (`<MANAGER_ADDRESS>`, `10.0.0.10` à adapter localement, `LAB-WIN-01`, `labuser`).
 
 ### 1. Isoler la VM et le manager
 - Configurer la VM Windows sur un réseau interne/isolé (pas de pont vers le réseau de production, pas d'accès Internet).
@@ -27,7 +27,7 @@ Aucun mot de passe, aucune clé d'agent, aucune adresse IP réelle ni aucun nom 
 ### 3. Installer et enregistrer l'agent Wazuh sur la VM
 - Installer le paquet agent Wazuh correspondant au manager `4.14.12`.
 - Configurer l'adresse du manager (`<address>`) avec une valeur de lab, par exemple `10.0.0.10` (fictive, à adapter).
-- Enregistrer l'agent auprès du manager et démarrer le service. La clé d'enregistrement de l'agent est un secret : **ne jamais la committer ni la coller dans un document du dépôt**.
+- Enregistrer l'agent auprès du manager et démarrer le service. La clé d'enregistrement de l'agent reste hors du dépôt.
 - Vérifier l'état « active » de l'agent et la réception des événements Sysmon côté manager.
 
 ### 4. Déployer les règles Wazuh personnalisées sur le manager
@@ -41,7 +41,7 @@ Les règles du dépôt sont dans `rules/wazuh/` (source versionnée) ; sur le ma
 - Tester avec `/var/ossec/bin/wazuh-logtest` (nouvelle session après toute modification).
 - Appliquer pour la génération d'alertes : `systemctl restart wazuh-manager` ou `PUT /manager/analysisd/reload` (disponible depuis Wazuh 4.13.0).
 
-### 5. Rejouer les actions de test (bénignes)
+### 5. Rejouer les actions de test
 Pour chaque cas d'usage (PowerShell encodé, tâche planifiée, compte local) :
 1. Exécuter l'action bénigne sur la VM (ex. `powershell.exe -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAB0AGUAcwB0AA==` pour `Write-Output test`).
 2. Attendre la collecte côté Wazuh et vérifier l'alerte attendue (ou son absence pour un test négatif).
@@ -56,12 +56,12 @@ Pour chaque cas d'usage (PowerShell encodé, tâche planifiée, compte local) :
    - Chemins utilisateurs → `C:\\Users\\labuser\\...`
    - Hostnames dans `CommandLine` → `LAB-WIN-01`
 3. Sauvegarder au format JSON dans `tests/<cas>/positive/real_events.json` ou `tests/<cas>/negative/real_events.json` (ou les ajouter aux `events.json` existants en conservant les champs anonymisés).
-4. Vérifier l'absence de secret, d'IP réelle, de nom de machine ou d'utilisateur personnel avant commit.
+4. Relire les champs avant de publier pour vérifier qu'aucune donnée identifiable du lab ne subsiste.
 
 ### 7. Valider et documenter le statut
 - **Hors ligne** : relancer `sigma check rules/sigma/*.yml` et `python scripts/run_tests.py` (Zircolite 4.11.0) avec les événements anonymisés.
 - **Dans le lab** : vérifier la règle Wazuh sur la collecte réelle et consigner date, versions, commande exacte et résultat observé.
-- Ne marquer « testé dans le lab » **que** les règles/commandes effectivement confirmées ; distinguer toujours « testé hors ligne », « testé dans le lab » et « non testé ».
+- La mention « testé dans le lab » est réservée aux règles et commandes effectivement vérifiées ; les autres restent « testé hors ligne » ou « non testé ».
 
 ## Statut des événements et des règles
 

@@ -11,7 +11,7 @@ Expression actuelle : `\s[-/–—―](ec|e(n(c(o(d(e(d(c(o(m(m(a(n(d)?)?)?)?)?)
 
 2. **Préfixes courts `-e`/`-ec` et argument ≥ 8 caractères de type Base64**
    - Le filtre ne valide pas le Base64 : tout argument d'au moins 8 caractères composé de `[A-Za-z0-9+/=]` (éventuellement entre guillemets) déclenche, y compris un mot légitime après `-e`.
-   - Conséquence assumée et documentée dans `falsepositives` ; le test négatif `powershell.exe -e short` vérifie qu'un argument trop court ne déclenche pas.
+   - Ce cas figure dans `falsepositives` ; le test négatif `powershell.exe -e short` vérifie qu'un argument trop court ne déclenche pas.
 
 3. **Pas de validation du contenu Base64**
    - La règle ne décode pas l'argument : `-enc notbase64` (9 caractères dans l'alphabet autorisé) déclenche.
@@ -31,9 +31,6 @@ Expression actuelle : `\s[-/–—―](ec|e(n(c(o(d(e(d(c(o(m(m(a(n(d)?)?)?)?)?)
 8. **Exécution via wrappers sans nouvelle création de processus PowerShell**
    - Si un `.bat`/`.cmd` lance `powershell.exe -enc ...`, l'Event ID 1 de `powershell.exe` est émis et la règle déclenche.
    - En revanche un code PowerShell qui décode une chaîne en mémoire (`[Convert]::FromBase64String`, `ScriptBlock`) sans créer de processus `powershell.exe` avec le commutateur n'est pas couvert.
-
-9. **Aucun taux de faux positifs ni de couverture globale annoncé**
-   - Seuls les jeux de tests hors ligne et les commandes confirmées dans le lab sont rapportés.
 
 ## État réel des tests hors ligne (Zircolite 4.11.0)
 

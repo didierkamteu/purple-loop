@@ -29,7 +29,7 @@ Règle : **Local User Account Creation via net user** (`6864d70d-3e09-4a52-af7f-
    - Limite résiduelle : une invocation sans le jeton `net1` dans `CommandLine`, ou avec des caractères insérés à l'intérieur de `net1`/`user`, échappe à la regex.
 
 7. **Dépendance à la délégation `net.exe` → `net1.exe`**
-   - Cibler uniquement `net1.exe` évite deux alertes pour une seule action (`net.exe` parent + `net1.exe` enfant) ; le test négatif n° 4 (`net.exe` parent avec `/add`) verrouille cette déduplication en CI.
+   - Cibler uniquement `net1.exe` évite deux alertes pour une seule action (`net.exe` parent + `net1.exe` enfant) ; le test négatif n° 4 (`net.exe` parent avec `/add`) vérifie cette déduplication en CI.
    - Contrepartie : si l'événement `net1.exe` est absent (filtrage Sysmon ou comportement différent d'une version Windows), aucune alerte n'est émise.
 
 8. **Obfuscation `net`/`net1`**
@@ -37,9 +37,8 @@ Règle : **Local User Account Creation via net user** (`6864d70d-3e09-4a52-af7f-
    - Les recherches publiques (Wietzebeukema / ArgFuscator sur Windows 11 23H2) montrent d'autres formes acceptées par `net`/`net1` : raccourcis plus courts (`/a`), insertion de guillemets dans les options et substitutions Unicode. Ces formes restent **non couvertes** par la regex v1 et **non testées dans le lab**.
    - `users?` couvre `user` et `users` (alias documenté `net users`), pas d'autres alias ou fautes de frappe.
 
-9. **Aucun mot de passe dans le dépôt**
-   - Les tests utilisent `*` (prompt de mot de passe, syntaxe officielle `net user <nom> * /add`) : aucune valeur de mot de passe réelle ni fictive n'est stockée.
-   - Pas de jugement sur l'intention : les scripts légitimes de provisionnement déclenchent l'alerte (`falsepositives`). Aucun taux de faux positifs ni de couverture globale n'est annoncé.
+9. **Mots de passe**
+   - Les tests utilisent `*` (prompt de mot de passe, syntaxe officielle `net user <nom> * /add`) : aucun mot de passe n'est stocké dans les jeux de tests.
 
 ## État des tests
 

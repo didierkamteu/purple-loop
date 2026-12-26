@@ -1,10 +1,6 @@
 # Validation dans le lab — Règle Wazuh 100101
 
-## Portée du statut « testé dans le lab »
-
-Ce document ne couvre **que la règle Wazuh 100101** (`rules/wazuh/purplelab_rules.xml`, T1053.005). Les autres règles conservent leur statut propre : « testé hors ligne », « testé dans le lab » ou « non testé ».
-
-Les résultats ci-dessous ont été **observés dans le lab par l'utilisateur** et consignés ici ; ils n'ont pas été rejoués dans l'environnement de ce dépôt.
+Validation de la règle Wazuh `100101` (`rules/wazuh/purplelab_rules.xml`, T1053.005) sur la collecte du lab.
 
 ## Contexte et versions
 
@@ -25,7 +21,7 @@ Les résultats ci-dessous ont été **observés dans le lab par l'utilisateur** 
 | `schtasks /delete /tn PurpleLoopTest /f` | **Aucun déclenchement de la règle 100101** | ✅ testé dans le lab (négatif) ; supprime aussi la tâche de test |
 | `schtasks /create /?` | **Aucun déclenchement de la règle 100101** | ✅ testé dans le lab (négatif, aide) |
 
-Action de test bénigne : création puis suppression de la tâche `PurpleLoopTest`, commande `/tr` limitée à un `echo` vers un domaine fictif réservé (`example.test`). Aucun logiciel malveillant.
+La tâche `PurpleLoopTest` est créée puis supprimée ; la commande `/tr` se limite à un `echo` vers `example.test`.
 
 ## Événement réel du lab ajouté aux tests Sigma
 
@@ -49,5 +45,4 @@ La règle Sigma `rules/sigma/schtasks_create.yml` reste « testé hors ligne » 
 ## Limites
 
 - Les limites de couverture de la règle Sigma sont détaillées dans `docs/schtasks_limitations.md` et s'appliquent aussi à la règle Wazuh : `/change`, création par PowerShell (`Register-ScheduledTask`), interface graphique, API/COM, exécutable renommé, wrappers, création distante `/s`.
-- Dans le lab, seules les 4 commandes ci-dessus ont été confirmées : les autres variantes de syntaxe, de guillemets ou de préfixes ne sont **pas** marquées « testé dans le lab ».
-- Aucun taux de faux positifs ni de couverture globale n'est publié : seuls les résultats observés sont rapportés.
+- Dans le lab, seules les 4 commandes ci-dessus ont été vérifiées ; les autres variantes de syntaxe, de guillemets ou de préfixes restent hors de cette validation.

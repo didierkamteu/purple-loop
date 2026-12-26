@@ -37,7 +37,6 @@ Règle : **Scheduled Task Creation via schtasks.exe** (`8ce0e18e-9742-4502-bd90-
 
 9. **Pas d'évaluation de `/tr` ni de `/sc`**
    - Toute création via `schtasks.exe` déclenche, y compris les créations administratives légitimes ; l'argument `/xml` est couvert sans exigence de `/sc`/`/tn` (syntaxe officielle Microsoft).
-   - Aucun taux de faux positifs ni de couverture globale n'est annoncé.
 
 10. **Création distante (`/s`)**
     - L'Event ID 1 est émis sur la machine qui exécute `schtasks.exe`, pas sur la machine cible ; la corrélation avec les événements Task Scheduler de la cible est hors périmètre v1.
