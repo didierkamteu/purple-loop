@@ -1,0 +1,37 @@
+[
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1 user",
+    "UtcTime": "2026-12-26T10:00:05.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1.exe user LabTest /delete",
+    "UtcTime": "2026-12-26T10:00:06.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1.exe localgroup users LabTest /add",
+    "UtcTime": "2026-12-26T10:00:07.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net user LabTest * /add",
+    "UtcTime": "2026-12-26T10:00:08.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1.exe user LabTest /active:no",
+    "UtcTime": "2026-12-26T10:00:10.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  }
+]

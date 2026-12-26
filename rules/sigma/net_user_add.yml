@@ -1,0 +1,19 @@
+title: Local User Account Creation via net user
+id: 6864d70d-3e09-4a52-af7f-3d89a6ac84c1
+status: experimental
+description: Detects local or domain user account creation via net user(s) ... /add on the net1.exe worker process (net.exe delegates user operations to net1.exe), without filtering /domain (domain account creation falls under T1136.002).
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\net1.exe'
+    CommandLine|re|i: 'net1(\.exe)?"?\s+users?\s+.*\s"?[-/–—―]add\b'
+  condition: selection
+falsepositives:
+  - Legitimate administrative or provisioning scripts creating local accounts
+  - Domain account creation with /domain (T1136.002, not filtered)
+level: medium
+tags:
+  - attack.t1136.001
+  - attack.persistence

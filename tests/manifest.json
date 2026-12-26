@@ -8,5 +8,10 @@
     "rule": "rules/sigma/schtasks_create.yml",
     "positive_exact": 5,
     "negative_max": 0
+  },
+  "net_user_add": {
+    "rule": "rules/sigma/net_user_add.yml",
+    "positive_exact": 6,
+    "negative_max": 0
   }
 }

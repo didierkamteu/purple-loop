@@ -1,0 +1,44 @@
+[
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1  user LabTest * /add",
+    "UtcTime": "2026-12-26T10:00:00.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1 users LabUsers * /add",
+    "UtcTime": "2026-12-26T10:00:01.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1.exe user LabAdmin * /ADD /passwordreq:yes",
+    "UtcTime": "2026-12-26T10:00:02.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1.exe user \"Lab Service\" * \"/add\"",
+    "UtcTime": "2026-12-26T10:00:03.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1.exe user LabComment * /add /comment:\"test /domain\"",
+    "UtcTime": "2026-12-26T10:00:04.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  },
+  {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1  user LabShort * /ad",
+    "UtcTime": "2026-12-26T10:00:09.000Z",
+    "Computer": "SYNTHETIC-LAB"
+  }
+]
