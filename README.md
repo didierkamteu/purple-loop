@@ -60,11 +60,9 @@ Pour la partie **lab** (facultative, hors CI) : `docs/lab_setup.md` décrit le m
 - **Hors périmètre v1** : Linux, Elastic, YARA, Atomic Red Team (prévu v3), Caldera.
 - **Couverture non traitée** : créations via PowerShell (`New-LocalUser`, `Register-ScheduledTask`), interface graphique, API/COM/SAM, `schtasks /change`, séparation T1136.001 / T1136.002 (`/domain`), corrélation avec les Event ID 4698/4720, `OriginalFileName`, validation Base64, obfuscations au-delà des syntaxes testées.
 
-## Structure et contribution
+## Structure
 
 - `docs/` : montage du lab, méthode, limites des règles, comptes-rendus des vérifications en lab.
 - `rules/sigma/` (référence) et `rules/wazuh/` (à part).
 - `tests/<cas>/{positive,negative}/` et `tests/manifest.json`.
 - `scripts/`, `reports/`, `.github/workflows/`.
-
-Le déroulement des contributions est décrit dans `AGENTS.md`.
