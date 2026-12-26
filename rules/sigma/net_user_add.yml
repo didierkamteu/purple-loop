@@ -8,7 +8,7 @@ logsource:
 detection:
   selection:
     Image|endswith: '\net1.exe'
-    CommandLine|re|i: 'net1(\.exe)?"?\s+users?\s+.*\s"?[-/–—―]add\b'
+    CommandLine|re|i: 'net1(\.exe)?"?\s+users?\s+.*\s"?[-/–—―]add?\b'
   condition: selection
 falsepositives:
   - Legitimate administrative or provisioning scripts creating local accounts

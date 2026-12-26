@@ -69,11 +69,12 @@ Pour chaque cas d'usage (PowerShell encodé, tâche planifiée, compte local) :
 |-------------|--------------------------|-----------------------|--------------------------------|---------------------|
 | PowerShell encodé (T1059.001) | ✅ | ✅ (1 événement, 2026-12-23) | ✅ testé hors ligne (18/18 positif, 0/7 négatif) | ✅ testé dans le lab : **règle 100100 uniquement** (2026-12-26, Wazuh 4.14.12) |
 | Tâche planifiée via `schtasks.exe` (T1053.005) | ✅ (4 positifs + 4 négatifs) | ✅ (1 événement, 2026-12-26) | ✅ testé hors ligne (5/5 positif, 0/4 négatif) | ✅ testé dans le lab : règle Wazuh `100101` uniquement (2026-12-26, Wazuh 4.14.12) |
-| Compte local (T1136.001) | ⬜ | ⬜ | ⬜ non testé | ⬜ non testé |
+| Compte local via `net user` (T1136.001) | ✅ (6 positifs + 5 négatifs) | ⬜ | ✅ testé hors ligne (6/6 positif, 0/5 négatif ; `/ad` et `/active:no`, voir `docs/net_user_ad_discovery.md`) | ⬜ non testé |
 
 Détails :
 - Événement réel PowerShell : capturé dans le lab (Sysmon Event ID 1), anonymisé, ajouté aux tests positifs ; évalué **hors ligne** avec Zircolite 4.11.0 (18/18 alertes sur le jeu positif dont cet événement ; 0/7 sur le jeu négatif).
 - Règle Wazuh 100100 : voir `docs/wazuh_rule_100100.md` pour la date, les versions, les commandes et les résultats confirmés dans le lab (`-enc` déclenche ; `-Encoding utf8` ne déclenche pas). Les autres variantes de préfixes et les autres règles ne sont **pas** marquées « testé dans le lab ».
+- Raccourci `/ad` de `net user` : création de compte confirmée dans le lab le 2026-12-26 ; seule la syntaxe de la commande est « testée dans le lab », pas la règle Sigma ni Wazuh. Voir `docs/net_user_ad_discovery.md`.
 
 ## Prochaine étape
-Créer la règle Sigma pour T1136.001 (création de compte local) avec ses tests positifs et négatifs (statut initial : « testé hors ligne » uniquement après évaluation Zircolite), puis la règle Wazuh correspondante si elle est vérifiée dans le lab.
+Vérifier dans le lab les règles Wazuh manquantes (T1053.005 `100101` déjà confirmée ; T1136.001 à écrire et à vérifier) avec des actions bénignes et leur nettoyage, puis documenter les résultats confirmés.
